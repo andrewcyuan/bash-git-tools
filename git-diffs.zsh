@@ -3,9 +3,9 @@ dif() {
   if [[ $# -gt 1 ]]; then
     echo "Maximum one argument for diff location; ex. HEAD~1"
   elif [[ $# -eq 1 ]]; then
-    git diff "$1" | delta --navigate --side-by-side
+    git diff "$1" | diffnav --watch
   else
-    git diff | delta --navigate --side-by-side
+    git diff | diffnav --watch
   fi
 }
 
@@ -13,9 +13,9 @@ difs() {
   if [[ $# -gt 1 ]]; then
     echo "Maximum one argument for diff location; ex. HEAD~1"
   elif [[ $# -eq 1 ]]; then
-    git diff "$1" --staged | delta --navigate --side-by-side
+    git diff "$1" --staged | diffnav --watch
   else
-    git diff --staged | delta --navigate --side-by-side
+    git diff --staged | diffnav --watch
   fi
 }
 
@@ -50,12 +50,12 @@ gpr_basic() {
 
   if [ "$with_local" -eq 1 ]; then
     # merge-base -> working tree, includes committed PR changes + staged + unstaged
-    git diff "$merge_base" | delta --navigate --side-by-side
+    git diff "$merge_base" | diffnav --watch
   elif [ "$with_staged" -eq 1 ]; then
     # merge-base -> index, includes committed PR changes + staged only
-    git diff --cached "$merge_base" | delta --navigate --side-by-side
+    git diff --cached "$merge_base" | diffnav --watch
   else
     # merge-base -> HEAD, normal PR diff
-    git diff "$merge_base" HEAD | delta --navigate --side-by-side
+    git diff "$merge_base" HEAD | diffnav --watch
   fi
 }
